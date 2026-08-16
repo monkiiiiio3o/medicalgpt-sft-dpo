@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+
+# 模型权重 / 数据（本仓库不包含，防御性排除）
+*.pth
+*.pt
+*.safetensors
+*.bin
+*.ckpt
+*.jsonl

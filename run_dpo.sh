@@ -1,0 +1,31 @@
+CUDA_VISIBLE_DEVICES=0 python3 training/dpo_training.py \
+    --model_name_or_path outputs-sft-merged \
+    --train_file_dir ./medical_reward \
+    --validation_file_dir ./medical_reward \
+    --per_device_train_batch_size 1 \
+    --gradient_accumulation_steps 8 \
+    --per_device_eval_batch_size 1 \
+    --do_train \
+    --do_eval \
+    --use_peft True \
+    --peft_path outputs-sft-qwen-v1 \
+    --max_train_samples 1000 \
+    --max_eval_samples 10 \
+    --max_steps 50 \
+    --eval_steps 20 \
+    --save_steps 50 \
+    --max_source_length 512 \
+    --max_target_length 256 \
+    --output_dir outputs-sft-dpo-v2 \
+    --target_modules all \
+    --lora_rank 8 \
+    --lora_alpha 16 \
+    --lora_dropout 0.05 \
+    --torch_dtype bfloat16 \
+    --bf16 True \
+    --fp16 False \
+    --report_to tensorboard \
+    --remove_unused_columns False \
+    --gradient_checkpointing True \
+    --tool_format default \
+    --cache_dir ./cache
